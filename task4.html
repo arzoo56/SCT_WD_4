@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TO-DO WEB APP</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f0f23 100%);
+            min-height: 100vh;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        .background-shapes {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .shape {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.1;
+        }
+
+        .shape1 {
+            width: 300px;
+            height: 300px;
+            background: linear-gradient(45deg, #00f5ff, #4facfe);
+            top: -150px;
+            left: -150px;
+            animation: float 20s ease-in-out infinite;
+        }
+
+        .shape2 {
+            width: 200px;
+            height: 200px;
+            background: linear-gradient(45deg, #43e97b, #38f9d7);
+            bottom: -100px;
+            right: -100px;
+            animation: float 25s ease-in-out infinite reverse;
+        }
+
+        .shape3 {
+            width: 150px;
+            height: 150px;
+            background: linear-gradient(45deg, #fa709a, #fee140);
+            top: 50%;
+            right: -75px;
+            animation: float 15s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            margin-top: 40px;
+        }
+
+        .task-label {
+            background: linear-gradient(90deg, #ff6b6b, #ee5a24);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 25px;
+            font-size: 14px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            display: inline-block;
+            margin-bottom: 20px;
+            border: 2px solid rgba(255, 107, 107, 0.3);
+        }
+
+        .app-title {
+            font-size: 2.5em;
+            font-weight: bold;
+            margin-bottom: 10px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .app-subtitle {
+            font-size: 1.1em;
+            color: #a0a0a0;
+            margin-bottom: 10px;
+        }
+
+        .app-description {
+            font-size: 0.95em;
+            color: #888;
+            line-height: 1.5;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .add-task-form {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        .form-row {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+
+        .form-group {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .form-group.small {
+            flex: 0 0 auto;
+            min-width: 150px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #e0e0e0;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        input::placeholder, textarea::placeholder {
+            color: #aaa;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .priority-select {
+            cursor: pointer;
+        }
+
+        .add-btn {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            border: none;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .add-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+        }
+
+        .tasks-container {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        .tasks-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .tasks-title {
+            font-size: 1.5em;
+            font-weight: bold;
+            background: linear-gradient(45deg, #43e97b, #38f9d7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .filter-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 8px 15px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            background: transparent;
+            color: white;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 12px;
+        }
+
+        .filter-btn.active {
+            background: linear-gradient(45deg, #43e97b, #38f9d7);
+            border-color: transparent;
+            color: #1a1a2e;
+            font-weight: bold;
+        }
+
+        .filter-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .task-item {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .task-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            border-radius: 2px;
+        }
+
+        .task-item.priority-high::before {
+            background: linear-gradient(to bottom, #ff6b6b, #ee5a24);
+        }
+
+        .task-item.priority-medium::before {
+            background: linear-gradient(to bottom, #feca57, #ff9ff3);
+        }
+
+        .task-item.priority-low::before {
+            background: linear-gradient(to bottom, #48dbfb, #0abde3);
+        }
+
+        .task-item.completed {
+            opacity: 0.7;
+            background: rgba(67, 233, 123, 0.1);
+        }
+
+        .task-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        .task-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 10px;
+        }
+
+        .task-title {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #e0e0e0;
+            margin-bottom: 5px;
+        }
+
+        .task-completed .task-title {
+            text-decoration: line-through;
+            color: #43e97b;
+        }
+
+        .task-description {
+            color: #b0b0b0;
+            line-height: 1.4;
+            margin-bottom: 15px;
+        }
+
+        .task-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .task-date {
+            font-size: 0.85em;
+            color: #888;
+        }
+
+        .task-priority {
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.8em;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .priority-high {
+            background: rgba(255, 107, 107, 0.2);
+            color: #ff6b6b;
+            border: 1px solid rgba(255, 107, 107, 0.3);
+        }
+
+        .priority-medium {
+            background: rgba(254, 202, 87, 0.2);
+            color: #feca57;
+            border: 1px solid rgba(254, 202, 87, 0.3);
+        }
+
+        .priority-low {
+            background: rgba(72, 219, 251, 0.2);
+            color: #48dbfb;
+            border: 1px solid rgba(72, 219, 251, 0.3);
+        }
+
+        .task-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .task-btn {
+            padding: 6px 12px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+
+        .complete-btn {
+            background: linear-gradient(45deg, #43e97b, #38f9d7);
+            color: #1a1a2e;
+        }
+
+        .edit-btn {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        .delete-btn {
+            background: linear-gradient(45deg, #ff6b6b, #ee5a24);
+            color: white;
+        }
+
+        .task-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: #888;
+        }
+
+        .empty-icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+            opacity: 0.5;
+        }
+
+        .edit-form {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 15px;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+            
+            .form-row {
+                flex-direction: column;
+            }
+            
+            .form-group {
+                min-width: auto;
+            }
+            
+            .tasks-header {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .filter-buttons {
+                justify-content: center;
+            }
+            
+            .task-meta {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .task-actions {
+                margin-top: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="background-shapes">
+        <div class="shape shape1"></div>
+        <div class="shape shape2"></div>
+        <div class="shape shape3"></div>
+    </div>
+
+    <div class="container">
+        <div class="header">
+            <div class="task-label">TASK 04</div>
+            <h1 class="app-title">📝 TO-DO WEB APP</h1>
+        </div>
+
+        <div class="add-task-form">
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="taskTitle">Task Title</label>
+                    <input type="text" id="taskTitle" placeholder="Enter task title..." maxlength="100">
+                </div>
+                <div class="form-group small">
+                    <label for="priority">Priority</label>
+                    <select id="priority" class="priority-select">
+                        <option value="medium">Medium</option>
+                        <option value="high">High</option>
+                        <option value="low">Low</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="taskDescription">Description (Optional)</label>
+                    <textarea id="taskDescription" placeholder="Add task description..."></textarea>
+                </div>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="dueDate">Due Date</label>
+                    <input type="date" id="dueDate">
+                </div>
+                <div class="form-group">
+                    <label for="dueTime">Due Time</label>
+                    <input type="time" id="dueTime">
+                </div>
+            </div>
+            
+            <button class="add-btn" onclick="addTask()">✨ Add Task</button>
+        </div>
+
+        <div class="tasks-container">
+            <div class="tasks-header">
+                <h2 class="tasks-title">Your Tasks</h2>
+                <div class="filter-buttons">
+                    <button class="filter-btn active" onclick="filterTasks('all')">All</button>
+                    <button class="filter-btn" onclick="filterTasks('pending')">Pending</button>
+                    <button class="filter-btn" onclick="filterTasks('completed')">Completed</button>
+                    <button class="filter-btn" onclick="filterTasks('high')">High Priority</button>
+                </div>
+            </div>
+            
+            <div id="tasksList">
+                <div class="empty-state">
+                    <div class="empty-icon">📋</div>
+                    <p>No tasks yet. Add your first task above!</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let tasks = [];
+        let currentFilter = 'all';
+        let editingTaskId = null;
+
+        function generateId() {
+            return Date.now() + Math.random().toString(36).substr(2, 9);
+        }
+
+        function formatDate(dateString) {
+            if (!dateString) return '';
+            const date = new Date(dateString);
+            return date.toLocaleDateString('en-US', { 
+                year: 'numeric', 
+                month: 'short', 
+                day: 'numeric' 
+            });
+        }
+
+        function formatTime(timeString) {
+            if (!timeString) return '';
+            return new Date(`1970-01-01T${timeString}`).toLocaleTimeString('en-US', {
+                hour: 'numeric',
+                minute: '2-digit',
+                hour12: true
+            });
+        }
+
+        function addTask() {
+            const title = document.getElementById('taskTitle').value.trim();
+            const description = document.getElementById('taskDescription').value.trim();
+            const priority = document.getElementById('priority').value;
+            const dueDate = document.getElementById('dueDate').value;
+            const dueTime = document.getElementById('dueTime').value;
+
+            if (!title) {
+                alert('Please enter a task title!');
+                return;
+            }
+
+            const task = {
+                id: generateId(),
+                title,
+                description,
+                priority,
+                dueDate,
+                dueTime,
+                completed: false,
+                createdAt: new Date().toISOString()
+            };
+
+            tasks.unshift(task);
+            clearForm();
+            renderTasks();
+        }
+
+        function clearForm() {
+            document.getElementById('taskTitle').value = '';
+            document.getElementById('taskDescription').value = '';
+            document.getElementById('priority').value = 'medium';
+            document.getElementById('dueDate').value = '';
+            document.getElementById('dueTime').value = '';
+        }
+
+        function deleteTask(taskId) {
+            if (confirm('Are you sure you want to delete this task?')) {
+                tasks = tasks.filter(task => task.id !== taskId);
+                console.log('Task deleted. Remaining tasks:', tasks.length);
+                renderTasks();
+            }
+        }
+
+        function toggleComplete(taskId) {
+            const task = tasks.find(task => task.id === taskId);
+            if (task) {
+                task.completed = !task.completed;
+                renderTasks();
+            }
+        }
+
+        function startEdit(taskId) {
+            editingTaskId = taskId;
+            renderTasks();
+        }
+
+        function saveEdit(taskId) {
+            const task = tasks.find(task => task.id === taskId);
+            if (task) {
+                const titleInput = document.querySelector(`#edit-title-${taskId}`);
+                const descInput = document.querySelector(`#edit-desc-${taskId}`);
+                const priorityInput = document.querySelector(`#edit-priority-${taskId}`);
+                const dateInput = document.querySelector(`#edit-date-${taskId}`);
+                const timeInput = document.querySelector(`#edit-time-${taskId}`);
+
+                task.title = titleInput.value.trim();
+                task.description = descInput.value.trim();
+                task.priority = priorityInput.value;
+                task.dueDate = dateInput.value;
+                task.dueTime = timeInput.value;
+
+                if (!task.title) {
+                    alert('Task title cannot be empty!');
+                    return;
+                }
+
+                editingTaskId = null;
+                renderTasks();
+            }
+        }
+
+        function cancelEdit() {
+            editingTaskId = null;
+            renderTasks();
+        }
+
+        function filterTasks(filter) {
+            currentFilter = filter;
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            renderTasks();
+        }
+
+        function getFilteredTasks() {
+            switch (currentFilter) {
+                case 'pending':
+                    return tasks.filter(task => !task.completed);
+                case 'completed':
+                    return tasks.filter(task => task.completed);
+                case 'high':
+                    return tasks.filter(task => task.priority === 'high');
+                default:
+                    return tasks;
+            }
+        }
+
+        function renderTasks() {
+            const tasksList = document.getElementById('tasksList');
+            const filteredTasks = getFilteredTasks();
+
+            if (filteredTasks.length === 0) {
+                const emptyMessage = currentFilter === 'all' 
+                    ? 'No tasks yet. Add your first task above!'
+                    : `No ${currentFilter} tasks found.`;
+                    
+                tasksList.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-icon">📋</div>
+                        <p>${emptyMessage}</p>
+                    </div>
+                `;
+                return;
+            }
+
+            tasksList.innerHTML = filteredTasks.map(task => {
+                const dueDateText = task.dueDate ? formatDate(task.dueDate) : '';
+                const dueTimeText = task.dueTime ? formatTime(task.dueTime) : '';
+                const dueDateTimeText = [dueDateText, dueTimeText].filter(Boolean).join(' at ');
+
+                if (editingTaskId === task.id) {
+                    return `
+                        <div class="task-item priority-${task.priority} ${task.completed ? 'completed' : ''}">
+                            <div class="edit-form">
+                                <div style="margin-bottom: 15px;">
+                                    <label>Title</label>
+                                    <input type="text" id="edit-title-${task.id}" value="${task.title}" style="margin-top: 5px;">
+                                </div>
+                                <div style="margin-bottom: 15px;">
+                                    <label>Description</label>
+                                    <textarea id="edit-desc-${task.id}" style="margin-top: 5px; min-height: 60px;">${task.description}</textarea>
+                                </div>
+                                <div style="display: flex; gap: 15px; margin-bottom: 15px; flex-wrap: wrap;">
+                                    <div style="flex: 1; min-width: 120px;">
+                                        <label>Priority</label>
+                                        <select id="edit-priority-${task.id}" style="margin-top: 5px;">
+                                            <option value="low" ${task.priority === 'low' ? 'selected' : ''}>Low</option>
+                                            <option value="medium" ${task.priority === 'medium' ? 'selected' : ''}>Medium</option>
+                                            <option value="high" ${task.priority === 'high' ? 'selected' : ''}>High</option>
+                                        </select>
+                                    </div>
+                                    <div style="flex: 1; min-width: 120px;">
+                                        <label>Due Date</label>
+                                        <input type="date" id="edit-date-${task.id}" value="${task.dueDate || ''}" style="margin-top: 5px;">
+                                    </div>
+                                    <div style="flex: 1; min-width: 120px;">
+                                        <label>Due Time</label>
+                                        <input type="time" id="edit-time-${task.id}" value="${task.dueTime || ''}" style="margin-top: 5px;">
+                                    </div>
+                                </div>
+                                <div class="task-actions">
+                                    <button class="task-btn complete-btn" onclick="saveEdit('${task.id}')">💾 Save</button>
+                                    <button class="task-btn delete-btn" onclick="cancelEdit()">❌ Cancel</button>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }
+
+                return `
+                    <div class="task-item priority-${task.priority} ${task.completed ? 'completed task-completed' : ''}">
+                        <div class="task-header">
+                            <div>
+                                <div class="task-title">${task.title}</div>
+                                ${task.description ? `<div class="task-description">${task.description}</div>` : ''}
+                            </div>
+                            <div class="task-priority priority-${task.priority}">${task.priority}</div>
+                        </div>
+                        
+                        <div class="task-meta">
+                            <div class="task-date">
+                                ${dueDateTimeText ? `📅 Due: ${dueDateTimeText}` : '📅 No due date set'}
+                            </div>
+                            <div class="task-actions">
+                                <button class="task-btn complete-btn" onclick="toggleComplete('${task.id}')">
+                                    ${task.completed ? '↩️ Undo' : '✅ Complete'}
+                                </button>
+                                <button class="task-btn edit-btn" onclick="startEdit('${task.id}')">✏️ Edit</button>
+                                <button class="task-btn delete-btn" onclick="deleteTask('${task.id}'); return false;">🗑️ Delete</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Set minimum date to today for due date input
+        document.getElementById('dueDate').min = new Date().toISOString().split('T')[0];
+
+        // Add keyboard support
+        document.getElementById('taskTitle').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                addTask();
+            }
+        });
+
+        // Initial render
+        renderTasks();
+    </script>
+</body>
+</html>
